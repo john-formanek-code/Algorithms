@@ -1,0 +1,10 @@
+function matmul(A[m][k], B[k][n]) -> C[m][n]:
+    assert k == len(B)
+    allocate C[m][n] = 0
+    for i in 0..m-1:
+        for j in 0..n-1:
+            acc = 0
+            for t in 0..k-1:
+                acc += A[i][t] * B[t][j]
+            C[i][j] = acc
+    return C
